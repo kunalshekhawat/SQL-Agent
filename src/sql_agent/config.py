@@ -9,6 +9,8 @@ load_dotenv()
 @dataclass(frozen=True)
 class Settings:
     model: str = os.getenv("SQL_AGENT_MODEL", "gemini-2.5-flash")
+    provider: str = os.getenv("SQL_AGENT_PROVIDER", "gemini")  # "gemini" or "ollama"
+    num_ctx: int = int(os.getenv("SQL_AGENT_NUM_CTX", "16384"))
     max_attempts: int = int(os.getenv("SQL_AGENT_MAX_ATTEMPTS", "3"))  # total generations
     max_rows: int = int(os.getenv("SQL_AGENT_MAX_ROWS", "200"))
     query_timeout_s: int = int(os.getenv("SQL_AGENT_TIMEOUT_S", "30"))
