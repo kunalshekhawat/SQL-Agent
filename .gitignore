@@ -11,3 +11,13 @@ wheels/
 .env
 data/
 evals/results/
+
+# Spider benchmark datasets
+data/spider/
+data/spider-official-eval/
+
+# Generated checkpoints
+evals/results/spider_easy_medium/
+
+# Python artifacts
+*.pyc
